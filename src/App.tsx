@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BUSINESS_INFO, SERVICES } from './data/tvRepairData';
+import { BUSINESS_INFO, SERVICES } from '../data/tvRepairData';
 import { BusinessSettings, GalleryItemRecord, ReviewRecord } from './types';
 import { RaycastShell } from './components/RaycastShell';
 import { CommandLauncherModal } from './components/CommandLauncherModal';
