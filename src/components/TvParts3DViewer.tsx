@@ -529,8 +529,8 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
       const sx = ((_projVec.x + 1) / 2) * rect.width;
       const sy = ((-_projVec.y + 1) / 2) * rect.height;
       return {
-        x: Math.max(16, Math.min(rect.width - 310, sx + 18)),
-        y: Math.max(76, Math.min(rect.height - 230, sy - 24)),
+        x: Math.max(8, Math.min(rect.width - (window.innerWidth < 640 ? 264 : 310), sx + 14)),
+        y: Math.max(window.innerWidth < 640 ? 92 : 76, Math.min(rect.height - (window.innerWidth < 640 ? 220 : 230), sy - 24)),
       };
     };
 
@@ -708,12 +708,12 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
   return (
     <div className="space-y-5">
       {/* Main 3D Interactive Canvas Container + Floating Material Inspection Tooltip + Bottom Control Dock */}
-      <div className="relative w-full h-[580px] md:h-[670px] border border-[#d2ddf3] bg-[#f6f9ff] overflow-hidden shadow-xl">
+      <div className="tv-3d-stage relative w-full h-[760px] sm:h-[700px] md:h-[670px] border border-[#d2ddf3] bg-[#f6f9ff] overflow-hidden shadow-xl">
         {/* Isolated Three.js Mount Point */}
         <div ref={canvasMountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
         {/* Minimal Top-Left Part & Lighting Indicator (solid surface, zero backdrop-blur) */}
-        <div className="pointer-events-none absolute top-4 left-4 bg-white border border-[#d2ddf3] px-4 py-2.5 max-w-[380px]">
+        <div className="pointer-events-none absolute top-3 left-3 right-3 sm:right-auto bg-white/95 border border-[#d2ddf3] px-3 py-2 sm:px-4 sm:py-2.5 max-w-[380px] sm:max-w-[min(380px,calc(100%-24px))] z-10">
           <div className="text-[12px] font-medium text-[#166aea]">
             {hoveredTooltip
               ? `Material Inspection · ${hoveredTooltip.spec.componentName}`
@@ -732,7 +732,7 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
         {/* Dynamic World-to-Screen Material Inspection Tooltip (for LEDs, Motherboards & Sub-parts) */}
         {hoveredTooltip && (
           <div
-            className="pointer-events-none absolute z-20 w-[294px] bg-white border-2 border-[#166aea] p-3.5 shadow-xl transition-transform duration-75"
+            className="pointer-events-none absolute z-20 w-[min(260px,calc(100%-16px))] sm:w-[294px] bg-white border-2 border-[#166aea] p-3 sm:p-3.5 shadow-xl transition-transform duration-75"
             style={{
               transform: `translate3d(${hoveredTooltip.x}px, ${hoveredTooltip.y}px, 0)`,
             }}
@@ -756,7 +756,7 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
         )}
 
         {/* Collapsible Bottom Control Dock (Zero Left/Right Side Occlusion) */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[min(980px,95%)] flex flex-col items-center">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-16px)] sm:w-[min(980px,95%)] flex flex-col items-center">
           <div className="flex items-center">
             <button
               type="button"
@@ -796,10 +796,10 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
           </div>
 
           {!controlsCollapsed && dockTab === 'assembly' && (
-            <div className="w-full bg-white border border-[#d2ddf3] p-4 space-y-3 shadow-lg">
+            <div className="w-full min-w-0 bg-white border border-[#d2ddf3] p-2.5 sm:p-4 space-y-3 shadow-lg">
               {/* Row 1: Explode Slider + Interactive Rotation Controls */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <label className="flex items-center gap-3 flex-1 min-w-[200px]">
+                <label className="flex items-center gap-3 flex-1 min-w-0">
                   <span className="text-[13px] font-medium text-[#000000] whitespace-nowrap">
                     Explode {Math.round(explodeRatio * 100)}%
                   </span>
@@ -815,7 +815,7 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
                   />
                 </label>
 
-                <label className="flex items-center gap-3 flex-1 min-w-[220px]">
+                <label className="flex items-center gap-3 flex-1 min-w-0">
                   <span className="text-[13px] font-medium text-[#000000] whitespace-nowrap">
                     Rotate {yawDeg}°
                   </span>
@@ -921,7 +921,7 @@ export const TvParts3DViewer: React.FC<TvParts3DViewerProps> = ({ onBookPart }) 
           )}
 
           {!controlsCollapsed && dockTab === 'lighting' && (
-            <div className="w-full bg-white border border-[#d2ddf3] p-4 space-y-3 shadow-lg">
+            <div className="w-full min-w-0 bg-white border border-[#d2ddf3] p-2.5 sm:p-4 space-y-3 shadow-lg">
               {/* Row 1: Lighting Rig Presets & Quick LED / Motherboard Beam Focus */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
