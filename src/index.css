@@ -1,102 +1,107 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TV Repair Hub – Doorstep TV Repair in Lucknow</title>
-    <meta
-      name="description"
-      content="Book same-day doorstep LED, OLED & Smart TV repair in Lucknow. Flat Rs 249 home visit, Rs 649 part fee, and a 90-day warranty across 36 brands."
-    />
-    <link rel="canonical" href="https://tvrepairhub.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="TV Repair Hub" />
-    <meta property="og:title" content="TV Repair Hub – Doorstep TV Repair in Lucknow" />
-    <meta
-      property="og:description"
-      content="Book same-day doorstep LED, OLED & Smart TV repair in Lucknow. Flat Rs 249 home visit, Rs 649 part fee, and a 90-day warranty across 36 brands."
-    />
-    <meta property="og:url" content="https://tvrepairhub.com/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TV Repair Hub – Doorstep TV Repair in Lucknow" />
-    <meta
-      name="twitter:description"
-      content="Same-day doorstep TV repair across Lucknow in 30–50 minutes. Out-of-warranty specialists with a 90-day warranty."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "TV Repair Hub",
-        "alternateName": "TVREPAIRHUB",
-        "url": "https://tvrepairhub.com",
-        "telephone": "+91-93696-52109",
-        "email": "tvrepairhub7@gmail.com",
-        "priceRange": "Rs 249 - Rs 649",
-        "areaServed": {
-          "@type": "City",
-          "name": "Lucknow"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Shop No. 4, Hardoi Road, Near Galaxy Hospital, Balaganj",
-          "addressLocality": "Lucknow",
-          "addressRegion": "Uttar Pradesh",
-          "postalCode": "226003",
-          "addressCountry": "IN"
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "09:00",
-            "closes": "20:30"
-          }
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What are the home visit and TV repair charges in Lucknow?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our home inspection visit charge is a flat Rs 249 anywhere in Lucknow. When a part must be replaced, a Rs 649 part replacement service charge applies plus the approved part price."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you provide a warranty on TV repairs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. TV Repair Hub provides a 90-day warranty covering both labour and installed replacement parts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you repair TVs under manufacturer warranty?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We repair out-of-warranty TVs only. TVs under manufacturer warranty should go to the brand's authorised service centre."
-            }
-          }
-        ]
-      }
-    </script>
-  </head>
-  <body class="bg-[#ffffff] text-[#000000] antialiased selection:bg-[#166aea]/20 selection:text-[#000000]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+  overflow: hidden;
+}
+
+.wix-3d-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(22, 106, 234, 0.09),
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.wix-3d-shine:hover::after {
+  animation: wix-sheen-sweep 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth 3D step lift */
+.wix-step-card {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wix-step-card:hover {
+  transform: perspective(1000px) rotateX(3deg) translateY(-6px);
+  border-color: #166aea;
+  box-shadow: 0 26px 52px -22px rgba(22, 106, 234, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* Mobile/tablet layout safety: prevent transformed cards and wide controls
+   from creating a sideways page scroll when users pinch-zoom or rotate. */
+img, video, canvas, svg {
+  max-width: 100%;
+}
+
+.wix-container {
+  width: 100%;
+  min-width: 0;
+}
+
+main, main > *, section, article, header, footer {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: clamp(28px, 7.5vw, 38px);
+    line-height: 1.15;
+  }
+
+  .wix-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wix-section-space {
+    padding-top: 56px;
+  }
+
+  .wix-btn-primary,
+  .wix-btn-outline {
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 16px;
+  }
+
+  .wix-float-3d {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .wix-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
